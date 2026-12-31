@@ -1,0 +1,63 @@
+
+// ZAYOMI - AGENT & AGENCY RULES
+
+const AGENT_RULES = {
+    minimumAgencyMembers: 7,
+    minimumWeeklySalary: 20,
+    belowMinimumWeeks: 4,
+
+    // Agent qualification
+    confirmAgentTag(totalMembers) {
+        return totalMembers >= 7;
+    },
+
+    // Weekly salary check
+    checkWeeklySalary(weeklySalary) {
+        if (weeklySalary >= 20) {
+            return {
+                salaryType: "USD",
+                amount: weeklySalary,
+                status: "Eligible"
+            };
+        }
+
+        return {
+            salaryType: "COINS",
+            status: "Salary in coins"
+        };
+    },
+
+    // Four consecutive weeks below $20
+    checkAgencyStatus(agent) {
+        if (agent.belowMinimumWeeks >= 4) {
+            agent.agencyActive = false;
+            agent.agentTag = false;
+            agent.reinstatementAvailable = true;
+        }
+
+        return agent;
+    },
+
+    // Agent requests reinstatement
+    requestReinstatement(agent, contactedAdminId) {
+        return {
+            agentId: agent.agentId,
+            originalAdminId: agent.originalAdminId,
+            contactedAdminId: contactedAdminId,
+            requestStatus: "Pending Official Approval",
+            needsNewQualification: false
+        };
+    },
+
+    // Official team restores Agent Tag
+    restoreAgentTag(agent, approvedByOfficialTeam) {
+        if (approvedByOfficialTeam) {
+            agent.agentTag = true;
+            agent.agencyActive = true;
+            agent.belowMinimumWeeks = 0;
+            agent.reinstatementAvailable = false;
+        }
+
+        return agent;
+    }
+};
