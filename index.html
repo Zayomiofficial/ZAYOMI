@@ -45,6 +45,7 @@ footer{text-align:center;padding:25px;color:#aaa}
 <h2>🐺 ZAYOMI Official</h2>
 <p>Official Community Profile</p>
 <p>User ID: 100001</p>
+  <p id="roleBadge"></p>
 </div>
 </section>
 <section id="rooms" class="page">
@@ -97,5 +98,9 @@ document.getElementById('roomName').value='';
 function gift(name){alert(name+' demo gift selected!');}
 </script>
 <script src="roles.js"</script>
+  <script>
+const myRole = ROLES[getUserRole(100001)];
+document.getElementById("roleBadge").textContent = myRole.icon + " " + myRole.name;
+</script>
 </body>
 </html>
