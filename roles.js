@@ -49,3 +49,10 @@ function canApproveRefund(role) {
 function canApproveExtraCoins(role) {
   return role === "OWNER";
 }
+const USER_ROLES = {
+  "100001": "OWNER"
+};
+
+function getUserRole(userId) {
+  return USER_ROLES[String(userId)] || "HOST";
+}
