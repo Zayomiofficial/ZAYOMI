@@ -3,171 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAYOMI - Voice Community</title>
+<title>ZAYOMI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d20;color:white;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;background:linear-gradient(120deg,#7139c8,#d52b88)}
-header h1{margin:0;font-size:32px;letter-spacing:3px}
-header p{margin:7px 0 0}
-nav{display:flex;overflow-x:auto;background:#1d1830;padding:10px;gap:8px}
-nav button{border:0;border-radius:20px;padding:10px 14px;background:#35294e;color:white;white-space:nowrap}
-nav button.active{background:#d52b88}
-main{padding:16px;max-width:700px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.card{background:#211a35;border:1px solid #49345f;border-radius:15px;padding:16px;margin:12px 0}
-h2{color:#ff75bd}
-button.action{background:#d52b88;color:white;border:0;padding:11px 16px;border-radius:10px;margin:5px 3px}
-input{width:100%;padding:12px;border:0;border-radius:9px;margin:8px 0;background:#eee}
-.room{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.small{color:#c9bdd8;font-size:13px}
-footer{text-align:center;padding:25px;color:#a99bbd}
+body{margin:0;background:#100d20;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:linear-gradient(135deg,#7028c7,#e044a1)}
+.profile-pic{width:115px;height:115px;border-radius:50%;object-fit:cover;border:4px solid gold;box-shadow:0 0 20px gold}
+nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:#1c1730}
+button{background:#873ac5;color:white;border:0;border-radius:20px;padding:12px 17px;white-space:nowrap}
+main{padding:18px;max-width:700px;margin:auto}
+.page{display:none}.page.active{display:block}
+.card{background:#211a38;border:1px solid #493365;border-radius:15px;padding:18px;margin:14px 0}
+h2{color:#f1a7ff}
+input{padding:12px;width:100%;margin:8px 0;background:#171126;color:white;border:1px solid #79549b;border-radius:8px}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
 <header>
-<h1>ZAYOMI</h1>
+<img src="IMG-20261231-WA7936.jpg" class="profile-pic" alt="ZAYOMI Husky">
+<h1>👑 ZAYOMI</h1>
 <p>Connect • Talk • Enjoy</p>
 </header>
-
 <nav>
-<button class="active" onclick="showPage('home',this)">Home</button>
-<button onclick="showPage('rooms',this)">Rooms</button>
-<button onclick="showPage('gifts',this)">Gifts</button>
-<button onclick="showPage('wallet',this)">Wallet</button>
-<button onclick="showPage('vip',this)">VIP</button>
-<button onclick="showPage('agency',this)">Agency</button>
-<button onclick="showPage('games',this)">Games</button>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('rooms')">Rooms</button>
+<button onclick="showPage('gifts')">Gifts</button>
+<button onclick="showPage('wallet')">Wallet</button>
+<button onclick="showPage('vip')">VIP</button>
+<button onclick="showPage('agency')">Agency</button>
+<button onclick="showPage('games')">Games</button>
 </nav>
-
 <main>
 <section id="home" class="page active">
 <div class="card">
-<h2>Welcome to ZAYOMI</h2>
-<p>Your voice community starts here.</p>
-<p class="small">This is an early visual demo of the app.</p>
-<button class="action" onclick="showPage('rooms',document.querySelectorAll('nav button')[1])">Explore Rooms</button>
+<h2>Welcome to ZAYOMI 👑</h2>
+<p>Your world of friendship, entertainment and voice community.</p>
+<button onclick="showPage('rooms')">Explore Rooms</button>
 </div>
 <div class="card">
-<h2>My Profile</h2>
-<p>Username: ZAYOMI User</p>
-<p>User ID: Demo-10001</p>
-<p>Level: 1</p>
+<h2>🐺 ZAYOMI Official</h2>
+<p>Official Community Profile</p>
+<p>User ID: 100001</p>
 </div>
 </section>
-
 <section id="rooms" class="page">
-<h2>Voice Rooms</h2>
+<h2>🎙️ Voice Rooms</h2>
+<div class="card"><h3>🌟 Friendship Room</h3><button onclick="joinRoom('Friendship Room')">Join Room</button></div>
+<div class="card"><h3>🎵 Music Room</h3><button onclick="joinRoom('Music Room')">Join Room</button></div>
 <div class="card">
-<h3>🎤 Welcome Room</h3>
-<p class="small">Public room • Friendly conversations</p>
-<button class="action" onclick="joinRoom('Welcome Room')">Join Room</button>
-</div>
-<div class="card">
-<h3>🎵 Music Lounge</h3>
-<p class="small">Public room • Music and chat</p>
-<button class="action" onclick="joinRoom('Music Lounge')">Join Room</button>
-</div>
-<div class="card">
-<h3>Create a Room</h3>
+<h3>Create Your Room</h3>
 <input id="roomName" placeholder="Enter room name">
-<button class="action" onclick="createRoom()">Create Room</button>
-<div id="newRooms"></div>
+<button onclick="createRoom()">Create Room</button>
+<div id="newRoom"></div>
 </div>
-<p class="small">Note: Live voice chat needs a server and audio system. This demo does not connect microphones.</p>
+<p>Demo rooms only. Live voice chat needs a server and audio system.</p>
 </section>
-
 <section id="gifts" class="page">
-<h2>Virtual Gifts</h2>
-<div class="card">🌹 Rose <button class="action" onclick="gift('Rose')">Try</button></div>
-<div class="card">❤️ Heart <button class="action" onclick="gift('Heart')">Try</button></div>
-<div class="card">👑 Crown <button class="action" onclick="gift('Crown')">Try</button></div>
-<p class="small">Demo gifts only. No purchase or cash value.</p>
+<h2>🎁 Gifts</h2>
+<div class="card">🌹 Rose <button onclick="gift('Rose')">Send Demo Gift</button></div>
+<div class="card">❤️ Heart <button onclick="gift('Heart')">Send Demo Gift</button></div>
+<div class="card">👑 Crown <button onclick="gift('Crown')">Send Demo Gift</button></div>
 </section>
-
 <section id="wallet" class="page">
-<h2>My Wallet</h2>
-<div class="card">
-<h3>🪙 Demo Coins: 1000</h3>
-<h3>💎 Demo Diamonds: 0</h3>
-<p class="small">These are sample display balances only. No deposits, transfers, purchases or withdrawals are available.</p>
-</div>
+<div class="card"><h2>💰 My Wallet</h2><p>Coins: 0</p><p>Diamonds: 0</p><p>Demo only. No real transactions.</p></div>
 </section>
-
-<section id="vip" class="page">
-<h2>VIP Levels</h2>
-<div class="card">
-<h3>VIP 1</h3>
-<p>Demo profile badge</p>
-</div>
-<div class="card">
-<h3>VIP 2</h3>
-<p>More profile decorations (future feature)</p>
-</div>
-<p class="small">VIP features are not active in this demo.</p>
-</section>
-
-<section id="agency" class="page">
-<h2>Agency & Admin</h2>
-<div class="card">
-<h3>Official Admin</h3>
-<p>Management panel — Coming Soon</p>
-</div>
-<div class="card">
-<h3>Agency Dashboard</h3>
-<p>Host management — Coming Soon</p>
-</div>
-<div class="card">
-<h3>Host Center</h3>
-<p>Host profiles and tasks — Coming Soon</p>
-</div>
-</section>
-
-<section id="games" class="page">
-<h2>Games Zone</h2>
-<div class="card">
-<h3>🎮 Coming Soon</h3>
-<p>Fun, non-wagering games may be added later.</p>
-</div>
-</section>
+<section id="vip" class="page"><div class="card"><h2>👑 VIP</h2><p>Coming Soon!</p></div></section>
+<section id="agency" class="page"><div class="card"><h2>🏢 Agency</h2><p>Coming Soon!</p></div></section>
+<section id="games" class="page"><div class="card"><h2>🎮 Games</h2><p>Coming Soon!</p></div></section>
 </main>
-
-<footer>
-ZAYOMI © 2026<br>
-Made for a connected community
-</footer>
-
+<footer>© 2026 ZAYOMI Community</footer>
 <script>
-function showPage(id,btn){
+function showPage(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+window.scrollTo(0,0);
 }
-function joinRoom(name){
-alert('You selected: '+name+'\nLive voice chat will be added in a future version.');
-}
+function joinRoom(name){alert(name+' is a demo room. Live voice is not connected yet.');}
 function createRoom(){
-let input=document.getElementById('roomName');
-let name=input.value.trim();
-if(!name){alert('Please enter a room name.');return;}
-let box=document.createElement('div');
-box.className='card room';
-let title=document.createElement('strong');
-title.textContent='🎤 '+name;
-let btn=document.createElement('button');
-btn.className='action';
-btn.textContent='Join';
-btn.onclick=function(){joinRoom(name);};
-box.appendChild(title);
-box.appendChild(btn);
-document.getElementById('newRooms').appendChild(box);
-input.value='';
+let name=document.getElementById('roomName').value.trim();
+if(!name){alert('Enter room name');return;}
+let box=document.getElementById('newRoom');
+let card=document.createElement('div');
+card.className='card';
+let title=document.createElement('h3');
+title.textContent=name;
+let note=document.createElement('p');
+note.textContent='Demo room created!';
+card.append(title,note);
+box.append(card);
+document.getElementById('roomName').value='';
 }
-function gift(name){
-alert(name+' selected! This is a demo gift.');
-}
+function gift(name){alert(name+' demo gift selected!');}
 </script>
 </body>
 </html>
