@@ -3,59 +3,33 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZAYOMI Rooms</title>
-<script src="https://meet.jit.si/external_api.js"></script>
 <style>
 body{background:#000;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
-.room{background:#111;border:1px solid #f5c542;border-radius:15px;padding:20px;max-width:400px;margin:15px auto;cursor:pointer}
+.room{display:block;background:#111;border:1px solid #f5c542;border-radius:15px;padding:20px;max-width:400px;margin:15px auto;color:#fff;text-decoration:none}
 .room h3{color:#f5c542;margin:5px}
-a{color:#f5c542;text-decoration:none}
-#meet{width:100%;height:75vh;display:none}
+a{color:#f5c542}
 </style>
 </head>
 <body>
 <h2>🎤 ZAYOMI Rooms</h2>
-<p id="status">Room chuno, phir mic ki ijazat do</p>
+<p>Room dabao, phir mic ki ijazat Allow karo</p>
 
-<div id="roomList">
-<div class="room" onclick="joinRoom('ZAYOMI-Founder-Room-100001','Founder Room')">
+<a class="room" href="https://meet.jit.si/ZAYOMI-Founder-Room-100001#config.startWithVideoMuted=true&config.prejoinPageEnabled=false">
 <h3>👑 Founder Room</h3>
 <p>Host: ZAYOMI Official</p>
-</div>
+</a>
 
-<div class="room" onclick="joinRoom('ZAYOMI-Music-Room-100001','Music Room')">
+<a class="room" href="https://meet.jit.si/ZAYOMI-Music-Room-100001#config.startWithVideoMuted=true&config.prejoinPageEnabled=false">
 <h3>🎵 Music Room</h3>
 <p>Host: Demo</p>
-</div>
+</a>
 
-<div class="room" onclick="joinRoom('ZAYOMI-GupShup-Room-100001','Gup Shup Room')">
+<a class="room" href="https://meet.jit.si/ZAYOMI-GupShup-Room-100001#config.startWithVideoMuted=true&config.prejoinPageEnabled=false">
 <h3>💬 Gup Shup Room</h3>
 <p>Host: Demo</p>
-</div>
-</div>
+</a>
 
-<div id="meet"></div>
 <br>
 <a href="index.html">← Wapas Home</a>
-
-<script>
-let api = null;
-function joinRoom(roomName, title) {
-  document.getElementById("roomList").style.display = "none";
-  document.getElementById("meet").style.display = "block";
-  document.getElementById("status").innerText = "✅ " + title + " me ho, mic Allow karo";
-  api = new JitsiMeetExternalAPI("meet.jit.si", {
-    roomName: roomName,
-    parentNode: document.getElementById("meet"),
-    configOverwrite: {
-      startWithVideoMuted: true,
-      startWithAudioMuted: false,
-      prejoinPageEnabled: false
-    },
-    interfaceConfigOverwrite: {
-      TOOLBAR_BUTTONS: ["microphone","hangup","chat","raisehand"]
-    }
-  });
-}
-</script>
 </body>
 </html>
