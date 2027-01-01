@@ -1,34 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAYOMI Rooms</title>
-<script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.20.0.js"></script>
+<title>ZAYOMI Voice Rooms</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f0f1a;color:#fff;text-align:center}
-h1{color:#ffd700;margin:20px 0 5px}
-p{color:#ccc}
-.room{background:#1c1c30;border:1px solid #ffd700;border-radius:15px;padding:20px;margin:15px}
-button{background:#ffd700;color:#000;border:none;border-radius:25px;padding:12px 30px;font-size:16px;font-weight:bold;cursor:pointer}
-#micBtn,#leaveBtn{display:none;margin:10px}
-#leaveBtn{background:#e63946;color:#fff}
-#status{color:#7CFC00;font-weight:bold;min-height:24px}
-a{color:#ffd700}
+body{background:#0d0d1a;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:20px}
+h1{color:#ffd700}
+#status{color:#00ff88;font-size:18px;min-height:25px}
+.room{background:#1a1a2e;border:2px solid #ffd700;border-radius:15px;padding:20px;margin:15px auto;max-width:400px}
+button{background:#ffd700;color:#000;border:none;padding:12px 30px;font-size:17px;font-weight:bold;border-radius:25px}
+.leave{background:#ff4444;color:#fff}
 </style>
 </head>
 <body>
-<h1>🎙️ ZAYOMI Rooms</h1>
-<p>Room chuno, mic allow karo, baat shuru!</p>
-<p id="status"></p>
-
-<div class="room"><h2>👑 Founder Room</h2><button onclick="joinRoom('founder')">Join Room</button></div>
-<div class="room"><h2>🎵 Music Room</h2><button onclick="joinRoom('music')">Join Room</button></div>
-<div class="room"><h2>💬 Gup Shup Room</h2><button onclick="joinRoom('gupshup')">Join Room</button></div>
-
-<button id="micBtn" onclick="toggleMic()">🎙️ Mic Band Karo</button>
-<button id="leaveBtn" onclick="leaveRoom()">🚪 Room Chhoro</button>
-<p><a href="index.html">← Home</a></p>
-
+<h1>🎙️ ZAYOMI Voice Rooms</h1>
+<p>Room join karo aur doston se baat karo</p>
+<p id="status">Button dabao</p>
+<div class="room"><h2>👑 Founder Room</h2><p>Sirf khaas logon ke liye</p><button onclick="joinRoom('founder')">Join Room</button></div>
+<div class="room"><h2>💬 Gup Shup Room</h2><p>Sab ke liye khula hai</p><button onclick="joinRoom('gupshup')">Join Room</button></div>
+<div class="room"><h2>🎵 Music Room</h2><p>Gaane suno, gaao</p><button onclick="joinRoom('music')">Join Room</button></div>
+<br><button class="leave" onclick="leaveRoom()">Leave Room</button>
 <script>
-const TOKEN_URL
+var APP_ID="d5f02f81a7e54a9db1b31b4f7f8e2c6a";
+var client=null,micTrack=null;
+function setStatus(t){document.getElementById("status").innerText=t;}
+function loadSDK(urls,i,done){
+ if(i>=urls.length){done(false);return;}
+ var s=document.createElement("script");s.src=urls[i];
+ s.onload=function(){done(true);};
+ s.onerror=function(){loadSDK(urls,i+1,done);};
+ document.head.appendChild(s);
+}
+async function joinRoom(channel){
+ setStatus("⏳ Connecting...");
+ loadSDK([
+  "https://download.agora.io/sdk/release/AgoraRTC_N-production.js",
+  "https://unpkg.com/agora-rtc-sdk-ng@4.24.0/AgoraRTC_N-production.js",
+  "https://cdn.jsdelivr.net/npm/agora-rtc-sdk-ng@4.24.0/AgoraRTC_N-production.js"
+ ],0,async function(ok){
+  if(!ok){setStatus("❌ Internet se code load nahi hua");return;}
+  try{
+   if(!client){
+    client=AgoraRTC.createClient({mode:"rtc",codec:"vp8"});
+    client.on("user-published",async function(user,mediaType){
+     await client.subscribe(user,mediaType);
+     if(mediaType==="audio"){user.audioTrack.play();}
+    });
+   }
+   await client.join(APP_ID,channel,null,null);
+   micTrack=await AgoraRTC.createMicrophoneAudioTrack();
+   await client.publish([micTrack]);
+   setStatus("✅ Connected! "+channel+" room mein ho, bolo 🎙️");
+  }catch(e){setStatus("❌ Error: "+e.message);}
+ });
+}
+async function leaveRoom(){
+ try{
+  if(micTrack){micTrack.stop();micTrack.close();}
+  if(client){await client.leave();}
+  setStatus("Room chhor diya");
+ }catch(e){setStatus("❌ "+e.message);}
+}
+</script>
+</body>
+</html>
