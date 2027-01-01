@@ -3,81 +3,58 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZAYOMI Rooms</title>
-<script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.20.0.js"></script>
+<script src="https://meet.jit.si/external_api.js"></script>
 <style>
 body{background:#000;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
 .room{background:#111;border:1px solid #f5c542;border-radius:15px;padding:20px;max-width:400px;margin:15px auto;cursor:pointer}
 .room h3{color:#f5c542;margin:5px}
-button{background:#f5c542;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;margin:5px}
 a{color:#f5c542;text-decoration:none}
-#controls{display:none}
+#meet{width:100%;height:75vh;display:none}
 </style>
 </head>
 <body>
 <h2>🎤 ZAYOMI Rooms</h2>
 <p id="status">Room chuno, phir mic ki ijazat do</p>
 
-<div class="room" onclick="joinRoom('founder-room')">
+<div id="roomList">
+<div class="room" onclick="joinRoom('ZAYOMI-Founder-Room-100001','Founder Room')">
 <h3>👑 Founder Room</h3>
 <p>Host: ZAYOMI Official</p>
 </div>
 
-<div class="room" onclick="joinRoom('music-room')">
+<div class="room" onclick="joinRoom('ZAYOMI-Music-Room-100001','Music Room')">
 <h3>🎵 Music Room</h3>
 <p>Host: Demo</p>
 </div>
 
-<div class="room" onclick="joinRoom('gupshup-room')">
+<div class="room" onclick="joinRoom('ZAYOMI-GupShup-Room-100001','Gup Shup Room')">
 <h3>💬 Gup Shup Room</h3>
 <p>Host: Demo</p>
 </div>
-
-<div id="controls">
-<button onclick="toggleMic()" id="micBtn">🎤 Mic Band Karo</button>
-<button onclick="leaveRoom()">🚪 Room Choro</button>
 </div>
 
+<div id="meet"></div>
 <br>
 <a href="index.html">← Wapas Home</a>
 
 <script>
-const APP_ID = "1c309d8c099d4d4bb43ae07e3c1284e7";
-let client = AgoraRTC.createClient({mode:"rtc", codec:"vp8"});
-let micTrack = null;
-let joined = false;
-
-client.on("user-published", async (user, mediaType) => {
-  await client.subscribe(user, mediaType);
-  if (mediaType === "audio") user.audioTrack.play();
-});
-
-async function joinRoom(channel) {
-  if (joined) return alert("Pehle wala room choro");
-  try {
-    document.getElementById("status").innerText = "Room me ja raha hai...";
-    await client.join(APP_ID, channel, null, null);
-    micTrack = await AgoraRTC.createMicrophoneAudioTrack();
-    await client.publish([micTrack]);
-    joined = true;
-    document.getElementById("status").innerText = "✅ Live ho! Ab bolo, dusre mobile par sunai dega";
-    document.getElementById("controls").style.display = "block";
-  } catch(e) {
-    document.getElementById("status").innerText = "Masla: " + e.message;
-  }
-}
-
-async function toggleMic() {
-  if (!micTrack) return;
-  await micTrack.setEnabled(!micTrack.enabled);
-  document.getElementById("micBtn").innerText = micTrack.enabled ? "🎤 Mic Band Karo" : "🔇 Mic Kholo";
-}
-
-async function leaveRoom() {
-  if (micTrack) { micTrack.stop(); micTrack.close(); }
-  await client.leave();
-  joined = false;
-  document.getElementById("status").innerText = "Room chor diya";
-  document.getElementById("controls").style.display = "none";
+let api = null;
+function joinRoom(roomName, title) {
+  document.getElementById("roomList").style.display = "none";
+  document.getElementById("meet").style.display = "block";
+  document.getElementById("status").innerText = "✅ " + title + " me ho, mic Allow karo";
+  api = new JitsiMeetExternalAPI("meet.jit.si", {
+    roomName: roomName,
+    parentNode: document.getElementById("meet"),
+    configOverwrite: {
+      startWithVideoMuted: true,
+      startWithAudioMuted: false,
+      prejoinPageEnabled: false
+    },
+    interfaceConfigOverwrite: {
+      TOOLBAR_BUTTONS: ["microphone","hangup","chat","raisehand"]
+    }
+  });
 }
 </script>
 </body>
